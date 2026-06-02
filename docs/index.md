@@ -78,15 +78,20 @@ Puedes leerla en orden (recomendado la primera vez) o saltar al capítulo que te
 | 04  | [Diseño de APIs](./04-diseno-api.md)                  | ¿Cómo se exponen las capacidades del sistema?    |
 | 05  | [Modelado de dominio](./05-modelado-dominio.md)       | ¿Estamos modelando negocio o tablas?             |
 | 06  | Bases de datos para frontend _(próximamente)_         | ¿Qué ocurre detrás de una consulta?              |
-| 07  | Autenticación y autorización _(próximamente)_         | ¿Quién eres y qué puedes hacer?                  |
-| 08  | Caché _(próximamente)_                                | ¿Por qué no todo debería consultarse siempre?    |
-| 09  | Procesamiento asíncrono _(próximamente)_              | ¿Por qué no todo es petición-respuesta?          |
-| 10  | Sistemas distribuidos _(próximamente)_                | ¿Qué pasa cuando hay más de un servicio?         |
-| 11  | Observabilidad _(próximamente)_                       | ¿Cómo sabemos qué está pasando?                  |
-| 12  | Evolución y contratos _(próximamente)_                | ¿Cómo cambia un sistema sin romperlo?            |
-| 13  | Arquitecturas modernas _(próximamente)_               | ¿Cuándo usar cada enfoque?                       |
-| 14  | Anti-patrones _(próximamente)_                        | ¿Cómo reconocer problemas antes de construirlos? |
-| 15  | Pensamiento arquitectónico _(próximamente)_           | Las preguntas que importan                       |
+| 07  | [Autenticación y autorización](./07-auth.md)          | ¿Quién eres y qué puedes hacer?                  |
+| 08  | [Seguridad del cliente](./08-seguridad-cliente.md)    | ¿Por qué el navegador es territorio enemigo?     |
+| 09  | Caché _(próximamente)_                                | ¿Por qué no todo debería consultarse siempre?    |
+| 10  | Latencia y el coste de la red _(próximamente)_        | ¿Cuánto cuesta de verdad un viaje al servidor?   |
+| 11  | [Procesamiento asíncrono](./11-asincrono.md)          | ¿Por qué no todo es petición-respuesta?          |
+| 12  | [Tiempo real](./12-tiempo-real.md)                    | ¿Cómo llega el dato sin que yo lo pida?          |
+| 13  | [Sincronización cliente-servidor](./13-sincronizacion.md) | ¿Por qué mi pantalla muestra algo que ya cambió? |
+| 14  | Sistemas distribuidos _(próximamente)_                | ¿Qué pasa cuando hay más de un servicio?         |
+| 15  | Observabilidad _(próximamente)_                       | ¿Cómo sabemos qué está pasando?                  |
+| 16  | Evolución y contratos _(próximamente)_                | ¿Cómo cambia un sistema sin romperlo?            |
+| 17  | Archivos y blobs _(próximamente)_                     | ¿Cómo viajan los ficheros grandes?               |
+| 18  | Arquitecturas modernas _(próximamente)_               | ¿Cuándo usar cada enfoque?                       |
+| 19  | Anti-patrones _(próximamente)_                        | ¿Cómo reconocer problemas antes de construirlos? |
+| 20  | Pensamiento arquitectónico _(próximamente)_           | Las preguntas que importan                       |
 
 ---
 

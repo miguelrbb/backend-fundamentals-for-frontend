@@ -27,7 +27,7 @@ Funciona. Se ve perfecto. Haces el merge.
 
 Tres meses después, el equipo de mobile (app nativa) implementa SU propia versión del cálculo. Un mes más, ponen tótems de autoservicio en la entrada que también calculan precios. Ahora **el descuento VIP vive en tres lugares distintos**. El producto cambia la regla a 20% y... adivina: la web dice 20%, la app dice 15%, el tótem dice 18%. Un visitante paga distinto según por dónde compre.
 
-Peor: un visitante abre las DevTools, cambia `visitor.isVip` a `true`, y se autoaplica el descuento. Y agárrate: si ese mismo patrón decidiera también el **acceso a la zona del T-Rex**, alguien podría editarse el acceso y colarse a una zona con un depredador de 6 toneladas. Porque **la regla de negocio estaba del lado del cliente, que es territorio enemigo.**
+Peor: un visitante abre las DevTools, cambia `visitor.isVip` a `true`, y se autoaplica el descuento. Y agárrate: si ese mismo patrón decidiera también el **acceso a la zona del T-Rex**, alguien podría editarse el acceso y colarse a una zona con un depredador de 6 toneladas. Porque **la regla de negocio estaba del lado del cliente, que es territorio enemigo.** (Por qué el navegador es territorio enemigo, y qué más puede hacer un usuario hostil contra tu front, lo desarrolla [08 · Seguridad del cliente](08-seguridad-cliente.md).)
 
 Este no es un bug de código. Es un error de **ubicación de responsabilidad**. Y es, de lejos, el error más común y más caro que comete un frontend que no piensa en sistemas.
 
@@ -170,7 +170,7 @@ El que ya vimos. La regla de "cuánto descuenta el VIP" vive en el componente. S
 
 **Por qué es peligroso:** múltiples clientes = múltiples copias de la regla = inconsistencia garantizada + superficie de ataque. El cliente es territorio del usuario, no tuyo.
 
-**La excepción honesta:** el front puede _anticipar_ el resultado para UX (mostrar un total optimista mientras llega la respuesta), pero el número que vale es siempre el del backend.
+**La excepción honesta:** el front puede _anticipar_ el resultado para UX (mostrar un total optimista mientras llega la respuesta), pero el número que vale es siempre el del backend. Esa danza entre "lo que muestro ya" y "lo que el server confirma luego" tiene su propio capítulo: [13 · Sincronización cliente-servidor](13-sincronizacion.md).
 
 ### 🚫 Backend CRUD sin comportamiento
 

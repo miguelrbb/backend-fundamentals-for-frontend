@@ -162,9 +162,9 @@ Estas son las preguntas que esta guía entera te va a enseñar a disparar en aut
 
 - **¿Esto que quiero hacer en el cliente debería existir en el cliente?** (cap. 02)
 - **¿Quién es la fuente de verdad de este dato?** (cap. 02, 05)
-- **¿Esto necesita respuesta inmediata o puede ser un evento?** (cap. 09)
+- **¿Esto necesita respuesta inmediata o puede ser un evento?** (cap. 11)
 - **¿Mi API expone capacidades del negocio o un reflejo de las tablas?** (cap. 04)
-- **¿Qué pasa cuando este servicio del que dependo falla o tarda?** (cap. 10, 11)
+- **¿Qué pasa cuando este servicio del que dependo falla o tarda?** (cap. 14, 15)
 - **¿Estoy modelando el negocio o estoy modelando una base de datos?** (cap. 05)
 
 Si al terminar la guía estas preguntas te salen solas antes de escribir código, habrá cumplido su objetivo. No te habrá convertido en backend. Te habrá dado **criterio**.

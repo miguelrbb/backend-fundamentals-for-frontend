@@ -133,7 +133,7 @@ El día que tengas que cambiar la forma de una respuesta, vas a romper a todos l
 Accept: application/vnd.api.v2+json   # versión en el header: URL limpia
 ```
 
-La URL gana en simplicidad y caché; el header gana en pureza. Para la mayoría de los equipos, **versión en la URL** es la opción pragmática. Pero lo importante no es el cómo, sino el **cuándo**: versionas cuando haces un cambio _que rompe_ (breaking change). Añadir un campo opcional **no** rompe nada y no necesita versión nueva. Esto lo profundizamos en [12 · Contratos](12-contratos.md).
+La URL gana en simplicidad y caché; el header gana en pureza. Para la mayoría de los equipos, **versión en la URL** es la opción pragmática. Pero lo importante no es el cómo, sino el **cuándo**: versionas cuando haces un cambio _que rompe_ (breaking change). Añadir un campo opcional **no** rompe nada y no necesita versión nueva. Esto lo profundizamos en [16 · Contratos](16-contratos.md).
 
 ### Errores: tu API también habla cuando algo sale mal
 
@@ -153,7 +153,7 @@ El diseño de errores es donde se nota un frontend que pensó en quien consume (
 }
 ```
 
-Ese `code` estable es oro: el frontend puede reaccionar a `INSUFFICIENT_FUNDS` sin parsear el `message` (que es para humanos y puede cambiar de idioma). El `traceId` te conecta con [11 · Observabilidad](11-observabilidad.md): cuando un usuario reporta un error, ese ID te lleva directo al log.
+Ese `code` estable es oro: el frontend puede reaccionar a `INSUFFICIENT_FUNDS` sin parsear el `message` (que es para humanos y puede cambiar de idioma). El `traceId` te conecta con [15 · Observabilidad](15-observabilidad.md): cuando un usuario reporta un error, ese ID te lleva directo al log.
 
 ---
 
@@ -211,7 +211,7 @@ async function cancelVisit(id: string, reason: string, idempotencyKey: string) {
       await refunds.issue(visit.visitor, refundAmount);
     });
 
-    await events.emit("visit.cancelled", { id }); // email asíncrono, ver cap. 09
+    await events.emit("visit.cancelled", { id }); // email asíncrono, ver cap. 11
     return { visit, refund: { amount: refundAmount }, penalty };
   });
 }
@@ -283,4 +283,4 @@ De más: sacas `/v2` porque añadiste un campo opcional (que no rompe nada). Lle
 - **Google API Design Guide** (`aip.dev`) — criterio de diseño de una empresa que opera APIs a escala brutal.
 - **"Web API Design: The Missing Link"** — Apigee. Gratuito, muy práctico.
 - **Capítulo [03 · BFF vs servicios](03-bff-vs-servicios.md)** — qué haces cuando una sola API genérica no le sirve bien a ninguna pantalla.
-- **Capítulo [12 · Contratos](12-contratos.md)** — cómo versionas y evolucionas esto sin romper a nadie, con OpenAPI y contract testing.
+- **Capítulo [16 · Contratos](16-contratos.md)** — cómo versionas y evolucionas esto sin romper a nadie, con OpenAPI y contract testing.

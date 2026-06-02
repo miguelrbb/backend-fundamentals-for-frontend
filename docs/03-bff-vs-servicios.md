@@ -21,7 +21,7 @@ GET /capacity?enclosures=[1,2,3]          → tiempos de cola de cada una
 GET /enclosures/status?ids=[1,2,3]        → ¿alguna en cuarentena?
 ```
 
-Cuatro llamadas. Desde un móvil. Con la conexión de mierda que hay dentro de un parque lleno de gente y vallas electrificadas. El usuario mira una pantalla en blanco mientras tu app hace malabares.
+Cuatro llamadas. Desde un móvil. Con la conexión de mierda que hay dentro de un parque lleno de gente y vallas electrificadas. El usuario mira una pantalla en blanco mientras tu app hace malabares. (Por qué cuatro viajes al servidor duelen tanto —y cuándo van en serie o en paralelo— es justo lo que desglosamos en [10 · Latencia y el coste de la red](10-latencia.md).)
 
 Tienes dos salidas malas:
 
@@ -77,7 +77,7 @@ El BFF puede: juntar respuestas de 3 servicios, renombrar campos, quitar los 40 
 
 La tentación, cuando ya tienes el BFF móvil, es enchufarle también la web "para no duplicar". **No lo hagas.** En el momento en que un BFF sirve a dos clientes distintos, vuelve a ser una API genérica que no le sirve bien a ninguno: cada cambio para el móvil arriesga romper la web. El valor del BFF es justamente que **puede ser egoísta**: solo le importa su cliente.
 
-Duplicar algo de código entre el BFF web y el móvil está bien. Es el precio de que cada uno evolucione a su ritmo. Es [un acoplamiento que NO quieres](14-antipatrones.md) a cambio de una duplicación que sí toleras.
+Duplicar algo de código entre el BFF web y el móvil está bien. Es el precio de que cada uno evolucione a su ritmo. Es [un acoplamiento que NO quieres](19-antipatrones.md) a cambio de una duplicación que sí toleras.
 
 ### BFF no es lo mismo que API Gateway
 
@@ -220,7 +220,7 @@ El espejo del anterior. Tienes 5 servicios y, sin BFF, el cliente hace las 5 lla
 ## Recursos recomendados
 
 - **"Backends For Frontends"** — Sam Newman (samnewman.io). El artículo de referencia sobre el patrón, del propio autor de _Building Microservices_.
-- **"Building Microservices"** — Sam Newman. El libro entero para entender dónde encaja esta pieza en un sistema distribuido (lo verás en el [capítulo 10](10-sistemas-distribuidos.md)).
+- **"Building Microservices"** — Sam Newman. El libro entero para entender dónde encaja esta pieza en un sistema distribuido (lo verás en el [capítulo 14](14-sistemas-distribuidos.md)).
 - **El caso de SoundCloud** — donde nació el patrón BFF. Busca sus charlas sobre cómo pasaron de una API monolítica a BFFs por cliente.
 - **Capítulo [02 · Responsabilidades y límites](02-responsabilidades.md)** — la base de todo esto: por qué la lógica de negocio jamás puede vivir en el BFF.
 - **Capítulo [04 · Diseño de APIs](04-diseno-api.md)** — cómo diseñas los endpoints (del servicio o del BFF) con criterio.
