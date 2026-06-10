@@ -6,6 +6,12 @@
 
 /* You can override the default Infima variables here. */
 :root {
+  /* Lexend para cuerpo y titulares; los diagramas Mermaid la heredan vía config. */
+  --ifm-font-family-base: 'Lexend', system-ui, -apple-system, 'Segoe UI', Roboto,
+    sans-serif;
+  --ifm-heading-font-family: 'Lexend', system-ui, -apple-system, 'Segoe UI', Roboto,
+    sans-serif;
+
   --ifm-color-primary: #2e8555;
   --ifm-color-primary-dark: #29784c;
   --ifm-color-primary-darker: #277148;

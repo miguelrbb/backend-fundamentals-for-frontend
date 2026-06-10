@@ -33,27 +33,14 @@ Ese es el problema que esta guía existe para resolver. No es que no sepas React
 
 Cuando un visitante pulsa "Reservar visita", para ti eso es un `onClick` y un `fetch`. Pero mira lo que de verdad ocurre debajo:
 
-```
-  [ Visitante pulsa "Reservar" ]
-            │
-            ▼
-  ┌───────────────────┐
-  │ FRONTEND          │  Recoge el input, valida UX, manda el request
-  └─────────┬─────────┘
-            │  ── red: latencia, errores, timeouts ──
-            ▼
-  ┌───────────────────┐
-  │ BACKEND           │  ¿Quién eres? (auth)  ¿Puedes? (permisos)
-  │                   │  ¿Queda aforo? ¿La regla de negocio se cumple?
-  └─────────┬─────────┘
-            │
-     ┌──────┴───────┬──────────────┐
-     ▼              ▼              ▼
- ┌────────┐   ┌──────────┐   ┌──────────┐
- │  BASE  │   │  CACHÉ   │   │  EVENTOS │
- │  DATOS │   │          │   │ (email,  │
- │        │   │          │   │  refund) │
- └────────┘   └──────────┘   └──────────┘
+```mermaid
+flowchart TD
+    U(["Visitante pulsa 'Reservar'"])
+    U --> F["<b>FRONTEND</b><br/>Recoge el input, valida UX, manda el request"]
+    F -->|"red: latencia, errores, timeouts"| B["<b>BACKEND</b><br/>¿Quién eres? (auth) · ¿Puedes? (permisos)<br/>¿Queda aforo? ¿Se cumple la regla de negocio?"]
+    B --> DB[("BASE DE<br/>DATOS")]
+    B --> C[("CACHÉ")]
+    B --> E["EVENTOS<br/>(email, refund)"]
 ```
 
 El `fetch` que escribes es **una línea sobre una infraestructura de decenas de decisiones**. Cada una de esas cajas es un capítulo de esta guía. Y cada una puede fallar, ser lenta, mentirte o cambiar bajo tus pies. El frontend que solo ve la primera caja vive a merced de las otras sin entender por qué.

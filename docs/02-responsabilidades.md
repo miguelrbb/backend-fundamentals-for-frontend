@@ -29,7 +29,9 @@ Tres meses después, el equipo de mobile (app nativa) implementa SU propia versi
 
 Peor: un visitante abre las DevTools, cambia `visitor.isVip` a `true`, y se autoaplica el descuento. Y agárrate: si ese mismo patrón decidiera también el **acceso a la zona del T-Rex**, alguien podría editarse el acceso y colarse a una zona con un depredador de 6 toneladas. Porque **la regla de negocio estaba del lado del cliente, que es territorio enemigo.** (Por qué el navegador es territorio enemigo, y qué más puede hacer un usuario hostil contra tu front, lo desarrolla [08 · Seguridad del cliente](08-seguridad-cliente.md).)
 
-Este no es un bug de código. Es un error de **ubicación de responsabilidad**. Y es, de lejos, el error más común y más caro que comete un frontend que no piensa en sistemas.
+Este no es un bug de código. Es un error de **ubicación de responsabilidad**. Y es, de lejos, el error más caro que comete un frontend que no piensa en sistemas.
+
+¿Este ejemplo ha parecido demasiado obvio? Te animo a revisar tu código después de leer este capítulo, seguro que te sorprendes.
 
 ---
 
@@ -46,21 +48,11 @@ El descuento VIP es una **regla de negocio**. El frontend no decide cuánto desc
 
 ### Las tres capas y qué le toca a cada una
 
-```
-┌──────────────────────────────────────────────────────────┐
-│ FRONTEND          Presentación e interacción             │
-│                   "Cómo lo ve y lo toca el usuario"      │
-│                   Validación de UX (rápida, no fiable)   │
-├──────────────────────────────────────────────────────────┤
-│ BACKEND           Reglas de negocio y orquestación       │
-│                   "La verdad. La fuente única."          │
-│                   Validación real, autorización, cálculo │
-├──────────────────────────────────────────────────────────┤
-│ BASE DE DATOS     Integridad y persistencia              │
-│                   "Que los datos no se corrompan"        │
-│                   Constraints, relaciones, transacciones │
-└──────────────────────────────────────────────────────────┘
-```
+| Capa              | En una frase                        | Responsabilidad                                                           |
+| ----------------- | ----------------------------------- | ------------------------------------------------------------------------- |
+| **Frontend**      | _"Cómo lo ve y lo toca el usuario"_ | Presentación e interacción · validación de UX (rápida, **no fiable**)     |
+| **Backend**       | _"La verdad. La fuente única."_     | Reglas de negocio y orquestación · validación real, autorización, cálculo |
+| **Base de datos** | _"Que los datos no se corrompan"_   | Integridad y persistencia · constraints, relaciones, transacciones        |
 
 **Frontend** -> responde a _"¿cómo lo experimenta el usuario?"_
 

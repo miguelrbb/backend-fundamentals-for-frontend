@@ -29,15 +29,13 @@ Esta guía es ese puente. No te va a convertir en backend. Te va a dar el criter
 
 ## El cambio de rol
 
-```
-Antes                          Ahora
-─────                          ─────
-Implementador            →     Diseñador
-Componente               →     Sistema
-"¿Cómo lo pinto?"        →     "¿Quién es dueño de esto?"
-Ejecuto tickets          →     Cuestiono decisiones
-Consumo APIs             →     Diseño contratos
-```
+| Antes | Ahora |
+| ----- | ----- |
+| Implementador | Diseñador |
+| Componente | Sistema |
+| _"¿Cómo lo pinto?"_ | _"¿Quién es dueño de esto?"_ |
+| Ejecuto tickets | Cuestiono decisiones |
+| Consumo APIs | Diseño contratos |
 
 El frontend que entiende el sistema completo deja de ser el último eslabón de la cadena y pasa a ser **una voz en la mesa donde se decide**.
 
@@ -77,21 +75,21 @@ Puedes leerla en orden (recomendado la primera vez) o saltar al capítulo que te
 | 03  | [Backend de servicios vs BFF](./03-bff-vs-servicios.md)  | ¿Quién adapta los datos?                      |
 | 04  | [Diseño de APIs](./04-diseno-api.md)                  | ¿Cómo se exponen las capacidades del sistema?    |
 | 05  | [Modelado de dominio](./05-modelado-dominio.md)       | ¿Estamos modelando negocio o tablas?             |
-| 06  | Bases de datos para frontend _(próximamente)_         | ¿Qué ocurre detrás de una consulta?              |
+| 06  | [Bases de datos para frontend](./06-bases-de-datos.md) | ¿Qué ocurre detrás de una consulta?             |
 | 07  | [Autenticación y autorización](./07-auth.md)          | ¿Quién eres y qué puedes hacer?                  |
 | 08  | [Seguridad del cliente](./08-seguridad-cliente.md)    | ¿Por qué el navegador es territorio enemigo?     |
-| 09  | Caché _(próximamente)_                                | ¿Por qué no todo debería consultarse siempre?    |
-| 10  | Latencia y el coste de la red _(próximamente)_        | ¿Cuánto cuesta de verdad un viaje al servidor?   |
+| 09  | [Caché](./09-cache.md)                                | ¿Por qué no todo debería consultarse siempre?    |
+| 10  | [Latencia y el coste de la red](./10-latencia.md)     | ¿Cuánto cuesta de verdad un viaje al servidor?   |
 | 11  | [Procesamiento asíncrono](./11-asincrono.md)          | ¿Por qué no todo es petición-respuesta?          |
 | 12  | [Tiempo real](./12-tiempo-real.md)                    | ¿Cómo llega el dato sin que yo lo pida?          |
 | 13  | [Sincronización cliente-servidor](./13-sincronizacion.md) | ¿Por qué mi pantalla muestra algo que ya cambió? |
-| 14  | Sistemas distribuidos _(próximamente)_                | ¿Qué pasa cuando hay más de un servicio?         |
-| 15  | Observabilidad _(próximamente)_                       | ¿Cómo sabemos qué está pasando?                  |
-| 16  | Evolución y contratos _(próximamente)_                | ¿Cómo cambia un sistema sin romperlo?            |
-| 17  | Archivos y blobs _(próximamente)_                     | ¿Cómo viajan los ficheros grandes?               |
-| 18  | Arquitecturas modernas _(próximamente)_               | ¿Cuándo usar cada enfoque?                       |
-| 19  | Anti-patrones _(próximamente)_                        | ¿Cómo reconocer problemas antes de construirlos? |
-| 20  | Pensamiento arquitectónico _(próximamente)_           | Las preguntas que importan                       |
+| 14  | [Sistemas distribuidos](./14-distribuidos.md)         | ¿Qué pasa cuando hay más de un servicio?         |
+| 15  | [Observabilidad](./15-observabilidad.md)              | ¿Cómo sabemos qué está pasando?                  |
+| 16  | [Contratos](./16-contratos.md)                        | ¿Por qué se rompe mi front si yo no toqué nada?  |
+| 17  | [Archivos y blobs](./17-archivos-blobs.md)            | ¿Cómo viajan los ficheros grandes?               |
+| 18  | [Arquitecturas](./18-arquitecturas.md)                | ¿Cuándo usar cada enfoque?                       |
+| 19  | [Anti-patrones](./19-antipatrones.md)                 | ¿Cómo reconocer problemas antes de construirlos? |
+| 20  | [Pensamiento arquitectónico](./20-pensamiento.md)     | Las preguntas que importan                       |
 
 ---
 

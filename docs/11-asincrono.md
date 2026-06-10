@@ -44,21 +44,16 @@ El guarda no necesita esperar a que salgan los 4.000 emails. Necesita saber que 
 
 Así se ve la cuarentena bien planteada. La acción se acepta en milisegundos; el trabajo pesado ocurre por detrás:
 
-```
-  Guarda pulsa "Cuarentena"
-        │
-        ▼
-  ┌──────────────────┐   marca el recinto en cuarentena (rápido)
-  │  BACKEND         │   y ENCOLA el trabajo pesado
-  │                  │   → responde 202 Accepted al instante
-  └────────┬─────────┘
-           │  publica un evento: "enclosure.quarantined"
-           ▼
-  ┌──────────────────┐   ┌──────────────────┐   ┌──────────────────┐
-  │ WORKER: avisar   │   │ WORKER: reubicar │   │ WORKER: reembolsar│
-  │ (manda emails)   │   │ (busca franjas)  │   │ (lanza refunds)  │
-  └──────────────────┘   └──────────────────┘   └──────────────────┘
-       cada uno a su ritmo, reintentando si algo falla
+```mermaid
+flowchart TD
+    G(["Guarda pulsa 'Cuarentena'"]) --> B["<b>BACKEND</b><br/>sella el recinto (rápido) y ENCOLA el trabajo pesado<br/>→ responde 202 Accepted al instante"]
+    B -->|publica| EV{{"evento:<br/>enclosure.quarantined"}}
+    EV --> W1["WORKER: avisar<br/>(manda emails)"]
+    EV --> W2["WORKER: reubicar<br/>(busca franjas)"]
+    EV --> W3["WORKER: reembolsar<br/>(lanza refunds)"]
+    W1 -.-> N["cada uno a su ritmo,<br/>reintentando si algo falla"]
+    W2 -.-> N
+    W3 -.-> N
 ```
 
 El recinto queda sellado **de inmediato** (eso sí es urgente: hay un depredador). El resto —avisos, reubicaciones, reembolsos— ocurre en segundo plano, en _workers_ (procesos que consumen tareas de una cola), cada uno a su ritmo.

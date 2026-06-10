@@ -39,21 +39,11 @@ Suenan parecido y la jerga las abrevia casi igual, pero son momentos distintos d
 - **Autenticación (AuthN)** → _"¿Quién eres?"_. Verificar la identidad. El login. El resultado es: "vale, eres el visitante `v_123`" o "eres el guarda `g_07`".
 - **Autorización (AuthZ)** → _"¿Qué puedes hacer?"_. Una vez sé quién eres, decidir si tienes permiso para esta acción concreta. "¿`g_07` puede reabrir un recinto?".
 
-```
-  Petición entra
-       │
-       ▼
-  ┌─────────────┐   ¿Quién eres?      ✅ eres g_07
-  │   AuthN     │   (validar identidad)
-  └──────┬──────┘
-         │
-         ▼
-  ┌─────────────┐   ¿Puedes hacer ESTO?   ✅ los guardas pueden reabrir
-  │   AuthZ     │   (validar permiso)     ❌ los visitantes no
-  └──────┬──────┘
-         │
-         ▼
-  Ejecutar la acción
+```mermaid
+flowchart TD
+    P(["Petición entra"]) --> AN["<b>AuthN</b><br/>¿Quién eres?<br/><i>validar identidad</i>"]
+    AN -->|"✅ eres g_07"| AZ["<b>AuthZ</b><br/>¿Puedes hacer ESTO?<br/><i>validar permiso</i>"]
+    AZ -->|"✅ los guardas reabren · ❌ los visitantes no"| E(["Ejecutar la acción"])
 ```
 
 Primero AuthN, luego AuthZ. No puedes decidir qué puede hacer alguien hasta saber quién es. Y las dos viven en el **backend**, por la misma razón que vimos en el [capítulo 02](02-responsabilidades.md): el cliente es territorio enemigo. El front _refleja_ permisos; no los _decide_.
@@ -75,17 +65,11 @@ Una vez te logueas, el servidor necesita reconocerte en cada petición siguiente
 - **Sesión con estado (server-side session)**: el servidor guarda tu sesión en su memoria/base y te da un identificador opaco (un `session_id`) en una cookie. En cada petición, el server busca esa sesión. Ventaja: revocar es trivial (borras la sesión). Coste: el servidor guarda estado.
 - **Token sin estado (JWT)**: el servidor te da un **JSON Web Token** firmado que lleva _dentro_ quién eres y qué puedes, y tú lo mandas en cada petición. El server **verifica la firma** y confía en el contenido sin consultar nada. Ventaja: escala sin estado compartido. Coste: revocar es difícil (el token vale hasta que caduca).
 
-```
-SESIÓN                              TOKEN (JWT)
-──────                              ───────────
-Cookie: session_id=opaco            Authorization: Bearer eyJhbG...
-       │                                   │
-       ▼                                   ▼
-Server busca la sesión              Server verifica la FIRMA
-en su store                         (no consulta nada)
-       │                                   │
-"ah, eres v_123"                    el propio token dice "soy v_123"
-```
+| | Sesión | Token (JWT) |
+| --- | --- | --- |
+| **Qué viaja** | `Cookie: session_id=opaco` | `Authorization: Bearer eyJhbG...` |
+| **Qué hace el server** | Busca la sesión en su store | Verifica la **firma** (no consulta nada) |
+| **Cómo te reconoce** | "ah, eres v_123" | el propio token dice "soy v_123" |
 
 No hay un ganador universal (¿te suena del [capítulo 04](04-diseno-api.md)?). La pregunta no es "¿cuál es mejor?" sino "¿necesito revocar al instante (sesión) o escalar sin estado compartido (token)?".
 

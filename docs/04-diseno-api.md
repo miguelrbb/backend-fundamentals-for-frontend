@@ -56,6 +56,32 @@ Ese `POST .../cancel` es un endpoint **RPC-style** (Remote Procedure Call: llama
 
 Lo importante: ahora la lógica de cancelar (refund + cupo + email + penalización) vive **detrás de un solo endpoint, en el backend.** El cliente solo dice "cancela". Vuelve a leer [02 · Responsabilidades](02-responsabilidades.md) si te resuena.
 
+Míralo de un vistazo. En el primer diagrama el frontend hace de director de orquesta y la lógica se le escapa. En el siguiente, una sola llamada y todo queda encapsulado:
+
+```mermaid
+sequenceDiagram
+    autonumber
+    box rgb(60,30,30) ❌ El cliente orquesta
+        participant C1 as Frontend
+        participant API1 as API
+    end
+    C1->>API1: PUT /visits/:id {status: cancelled}
+    C1->>API1: POST /refunds
+    C1->>API1: PUT /slots/:id (liberar aforo)
+    C1->>API1: POST /emails
+    Note over C1: ¿y la penalización<br/>quién la calcula? 😱
+
+    box rgb(30,50,30) ✅ La API expone una acción
+        participant C2 as Frontend
+        participant API2 as Backend
+    end
+    C2->>API2: POST /visits/:id/cancel
+    activate API2
+    Note over API2: refund + liberar aforo +<br/>email + penalización
+    API2-->>C2: 200 OK
+    deactivate API2
+```
+
 ### Los tres estilos, sin religión
 
 | Estilo               | Modela                 | Brilla cuando                                                | Cuidado con                                               |

@@ -47,20 +47,25 @@ Confundir las dos es la raíz de casi todos los líos de esta capa. El servicio 
 
 Un **BFF** es un backend fino y dedicado a **un solo tipo de cliente**. Su trabajo es estar pegado a una experiencia concreta (la app móvil, la web) y darle a sus pantallas **exactamente lo que necesitan, en la forma que lo necesitan**, hablando por detrás con los servicios de dominio.
 
-```
-        ┌─────────┐   ┌─────────┐   ┌─────────┐
-CLIENTES│   Web   │   │  Móvil  │   │ Tótems  │
-        └────┬────┘   └────┬────┘   └────┬────┘
-             ▼             ▼             ▼
-        ┌─────────┐   ┌─────────┐   ┌─────────┐
-BFFs    │ BFF Web │   │BFF Móvil│   │BFF Tótem│   ← adaptan, agregan, recortan
-        └────┬────┘   └────┬────┘   └────┬────┘
-             └─────────────┼─────────────┘
-                           ▼
-   ┌──────────────────────────────────────────────┐
-SERVICIOS │ visits · enclosures · capacity ·       │  ← la verdad y las reglas
-DE DOMINIO│ payments · dinosaurs                    │
-   └──────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    subgraph CL["CLIENTES"]
+        W["Web"]
+        M["Móvil"]
+        T["Tótems"]
+    end
+    subgraph BF["BFFs · adaptan, agregan, recortan"]
+        BW["BFF Web"]
+        BM["BFF Móvil"]
+        BT["BFF Tótem"]
+    end
+    W --> BW
+    M --> BM
+    T --> BT
+    BW --> S
+    BM --> S
+    BT --> S
+    S["<b>SERVICIOS DE DOMINIO</b><br/>visits · enclosures · capacity · payments · dinosaurs<br/><i>la verdad y las reglas</i>"]
 ```
 
 La home del móvil pasa de 4 llamadas a **una**: `GET /home` contra el BFF móvil. El BFF hace las 4 llamadas a los servicios (por la red interna del datacenter, rapidísima, no por el 3G del parque), las junta, recorta lo que el móvil no usa, y devuelve un único JSON listo para pintar.
@@ -202,7 +207,9 @@ Tu BFF recibe `GET /visits` y hace... `GET /visits` al servicio y devuelve la re
 
 ### 🚫 El frontend orquestando microservicios
 
-El espejo del anterior. Tienes 5 servicios y, sin BFF, el cliente hace las 5 llamadas y junta todo a mano. Lógica de agregación en el cliente, N llamadas por pantalla, y cada cambio en los servicios te obliga a tocar todos los clientes. Cuando la orquestación se vuelve dolorosa, **esa es la señal** de que falta un BFF.
+El espejo del anterior. Tienes 5 servicios de dominio y, sin BFF, cada cliente hace las 5 llamadas, las junta a mano y queda **acoplado directo** a esos 5 contratos. El problema de verdad no es el número de llamadas: es que cuando uno de esos servicios cambia su forma, el cambio **sube hasta el cliente**. Y el cliente es lo más caro de tocar: una app nativa hay que republicarla y esperar a que la gente actualice; mientras tanto, las versiones viejas quedan rotas.
+
+¿La mejora del BFF? Ojo, **no** es "tocar menos sitios": si un servicio cambia, sí, retocas el BFF —y si tienes varios clientes, varios BFF—. La mejora es **dónde** lo tocas y **a quién deja de tocar**. El cambio del servicio **muere en el BFF**: ajustas una capa de servidor (deploy al instante, todos los usuarios al momento) y el cliente, que sigue viendo el mismo contrato estable, ni se entera. El BFF **absorbe** el cambio en un sitio barato en vez de propagarlo al caro. Esa —más que pasar de 5 llamadas a 1— es la razón del patrón. Y la cuenta, para que no te líes: un BFF **por cliente** (es monocliente), no uno por servicio.
 
 ---
 
@@ -220,7 +227,7 @@ El espejo del anterior. Tienes 5 servicios y, sin BFF, el cliente hace las 5 lla
 ## Recursos recomendados
 
 - **"Backends For Frontends"** — Sam Newman (samnewman.io). El artículo de referencia sobre el patrón, del propio autor de _Building Microservices_.
-- **"Building Microservices"** — Sam Newman. El libro entero para entender dónde encaja esta pieza en un sistema distribuido (lo verás en el [capítulo 14](14-sistemas-distribuidos.md)).
+- **"Building Microservices"** — Sam Newman. El libro entero para entender dónde encaja esta pieza en un sistema distribuido (lo verás en el [capítulo 14](14-distribuidos.md)).
 - **El caso de SoundCloud** — donde nació el patrón BFF. Busca sus charlas sobre cómo pasaron de una API monolítica a BFFs por cliente.
 - **Capítulo [02 · Responsabilidades y límites](02-responsabilidades.md)** — la base de todo esto: por qué la lógica de negocio jamás puede vivir en el BFF.
 - **Capítulo [04 · Diseño de APIs](04-diseno-api.md)** — cómo diseñas los endpoints (del servicio o del BFF) con criterio.

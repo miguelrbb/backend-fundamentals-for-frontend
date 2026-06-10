@@ -33,6 +33,31 @@ const config = {
   onBrokenLinks: 'warn',
   onBrokenMarkdownLinks: 'warn',
 
+  // Preconnect a Google Fonts para que Lexend cargue rápido (mejor que @import en CSS).
+  headTags: [
+    {
+      tagName: 'link',
+      attributes: {rel: 'preconnect', href: 'https://fonts.googleapis.com'},
+    },
+    {
+      tagName: 'link',
+      attributes: {
+        rel: 'preconnect',
+        href: 'https://fonts.gstatic.com',
+        crossorigin: 'anonymous',
+      },
+    },
+  ],
+  stylesheets: [
+    'https://fonts.googleapis.com/css2?family=Lexend:wght@300..700&display=swap',
+  ],
+
+  // Render ```mermaid code blocks as diagrams.
+  markdown: {
+    mermaid: true,
+  },
+  themes: ['@docusaurus/theme-mermaid'],
+
   // html lang metadata.
   i18n: {
     defaultLocale: 'es',
@@ -65,6 +90,12 @@ const config = {
       image: 'img/docusaurus-social-card.jpg',
       colorMode: {
         respectPrefersColorScheme: true,
+      },
+      // Que los diagramas Mermaid usen Lexend por dentro, no su trebuchet ms por defecto.
+      mermaid: {
+        options: {
+          fontFamily: '"Lexend", system-ui, sans-serif',
+        },
       },
       navbar: {
         title: 'Backend Fundamentals',
